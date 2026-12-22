@@ -47,7 +47,7 @@ export function Hero() {
           <div className="absolute -bottom-5 -left-5 h-28 w-28 border-b border-l border-primary/40" />
           <div className="relative aspect-[4/5] overflow-hidden border border-border bg-sage p-3">
             <div className="relative h-full w-full overflow-hidden bg-paper-deep">
-              <Image src="/profile-photo.png" alt="Portrait of Shridipa Dhar" fill priority className="object-cover" sizes="(max-width: 768px) 85vw, 390px" />
+              <Image src="/profile-photo.webp" alt="Portrait of Shridipa Dhar" fill priority className="object-cover" sizes="(max-width: 768px) 85vw, 390px" />
             </div>
           </div>
           <p className="mt-4 text-right font-sans text-[10px] uppercase tracking-[0.2em] text-muted">A little about the researcher</p>
