@@ -60,8 +60,8 @@ a { transition: color .2s ease, background-color .2s ease, border-color .2s ease
 ::-webkit-scrollbar-thumb { background:#aab7a7; border-radius:999px; }
 
 /* Editorial system layered over the existing component library */
-main { max-width: 1180px !important; gap: 2.5rem !important; }
-main > section { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+main { width:100% !important; max-width:none !important; gap:0 !important; overflow:hidden; }
+main > section { width:100%; padding-top: clamp(4rem,8vw,8rem) !important; padding-bottom: clamp(4rem,8vw,8rem) !important; }
 main section > div > h2, main section h2 { font-family:"Times New Roman",Georgia,serif; }
 .text-muted,.text-slate-400,.text-slate-300 { color:var(--muted-ink) !important; }
 .text-text { color:var(--ink) !important; }
@@ -95,11 +95,28 @@ main .glass { background:#fbfaf6; }
 .role-chip { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; background:#f1f2eb; color:var(--forest); padding:.48rem .85rem; font-family:Arial,sans-serif; font-size:10px; letter-spacing:.04em; }
 .social-link { display:inline-flex; width:42px; height:42px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:50%; color:var(--forest); transition:all .25s ease; }
 .social-link:hover { background:var(--forest); color:#fff; transform:translateY(-2px); }
-.project-card { position:relative; display:flex; min-height:340px; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:1.5rem; background:#fbfaf6; padding:1.75rem; box-shadow:0 12px 36px rgba(35,48,37,.045); transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease; }
+.project-card { position:relative; display:flex; min-height:320px; flex-direction:column; overflow:hidden; border:0; border-top:1px solid var(--line); border-radius:0; background:transparent; padding:2rem .4rem 1.5rem; box-shadow:none; transition:transform .3s ease,color .3s ease; }
 .project-card:before { content:""; position:absolute; top:0; left:0; height:3px; width:100%; background:linear-gradient(90deg,var(--forest),#a78b5b,transparent); transform:scaleX(.18); transform-origin:left; transition:transform .35s ease; }
-.project-card:hover { transform:translateY(-6px); border-color:#aebba9; box-shadow:0 24px 55px rgba(35,48,37,.1); }
+.project-card:hover { transform:translateY(-4px); border-color:var(--forest); box-shadow:none; }
 .project-card:hover:before { transform:scaleX(1); }
 .contact-tile { display:flex; min-height:100px; flex-direction:column; justify-content:space-between; gap:1rem; border:1px solid var(--line); border-radius:1.2rem; background:#fbfaf6; padding:1.1rem; color:var(--forest); transition:all .25s ease; }
 .contact-tile span { font-family:Arial,sans-serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
 .contact-tile svg:last-child { align-self:flex-end; }
 .contact-tile:hover { transform:translateY(-4px); background:var(--forest); color:#fff; border-color:var(--forest); }
+
+/* Full-bleed botanical editorial direction */
+.hero-canvas { background:linear-gradient(115deg,#f5f2e9 0%,#f7f5ee 48%,#edf0e7 100%); }
+.hero-grain { opacity:.16; background-image:radial-gradient(#8b927d .55px,transparent .55px); background-size:7px 7px; mask-image:linear-gradient(90deg,black,transparent 78%); }
+.leaf-line { color:#8b9a83; opacity:.38; }
+.portrait-halo { background:radial-gradient(ellipse at 50% 42%,rgba(218,228,213,.95),rgba(218,228,213,.55) 55%,rgba(218,228,213,0) 74%); }
+.portrait-caption { display:flex; flex-direction:column; gap:.55rem; border-left:1px solid var(--gold); padding-left:1rem; font-family:Arial,sans-serif; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--forest); }
+.hero-name-accent { color:var(--forest); font-style:italic; }
+main > section#experience > div:nth-child(2) { border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; }
+main > section#achievements > div { border-radius:0 !important; box-shadow:none !important; }
+main > section#resume > div { border:0 !important; border-radius:0 !important; background:linear-gradient(105deg,#e8ebdf,#f0eee4) !important; }
+main > section#projects .project-card { border-bottom:1px solid var(--line); }
+main > section#projects .project-card:before { height:1px; }
+@media (max-width: 767px) {
+  .hero-canvas { min-height:auto; }
+  main > section { padding-top:3.5rem !important; padding-bottom:3.5rem !important; }
+}
