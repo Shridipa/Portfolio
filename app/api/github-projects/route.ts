@@ -2,16 +2,15 @@ import { NextResponse } from 'next/server';
 
 export const revalidate = 3600;
 
+// GitHub does not expose an owner-controlled "star my own repository" signal.
+// Add the topic "portfolio-featured" to the four repositories to show them on the homepage.
 export async function GET() {
-  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
-  const [publicResponse, starredResponse] = await Promise.all([
-    fetch('https://api.github.com/users/Shridipa/repos?type=public&sort=updated&per_page=100', { headers, next: { revalidate: 3600 } }),
-    fetch('https://api.github.com/users/Shridipa/starred?per_page=100', { headers, next: { revalidate: 3600 } }),
-  ]);
-  if (!publicResponse.ok) return NextResponse.json({ error: 'GitHub project feed is temporarily unavailable.' }, { status: 502 });
-  const repos = await publicResponse.json();
-  const starred = starredResponse.ok ? await starredResponse.json() : [];
-  const starredIds = new Set(starred.map((repo: any) => repo.id));
+  const response = await fetch('https://api.github.com/users/Shridipa/repos?type=public&sort=updated&per_page=100', {
+    headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    next: { revalidate: 3600 },
+  });
+  if (!response.ok) return NextResponse.json({ error: 'GitHub project feed is temporarily unavailable.' }, { status: 502 });
+  const repos = await response.json();
   const projects = repos
     .filter((repo: any) => !repo.fork && !repo.archived)
     .map((repo: any) => ({
@@ -23,7 +22,7 @@ export async function GET() {
       language: repo.language || null,
       topics: repo.topics || [],
       stars: repo.stargazers_count || 0,
-      isStarredByOwner: starredIds.has(repo.id),
+      isFeatured: (repo.topics || []).includes('portfolio-featured'),
       updatedAt: repo.updated_at,
       category: classify(repo),
     }));
