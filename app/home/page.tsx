@@ -2,19 +2,14 @@ import { Hero } from '@/components/hero';
 import { GitHubMetrics } from '@/components/github-metrics';
 import { ProjectExplorer } from '@/components/project-explorer';
 import { SectionTitle, Footer } from '@/components/common';
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
 
-const achievements = [
-  { value: 'Top 800', label: 'Scalar RL Hackathon', note: 'Reinforcement learning' },
-  { value: '1,104', label: 'WorldQuant Brain', note: 'Reported global rank' },
-  { value: '80+', label: 'Alpha contributions', note: 'Quantitative research' },
-  { value: '8.49', label: 'CGPA', note: 'B.Tech CSE (AI & ML)' },
-];
-
-const experience = [
-  { period: '2026 · Present', role: 'Research Intern', organisation: 'Indian Statistical Institute, Kolkata', description: 'Working on neural-network research, optimization and empirical evaluation.' },
-  { period: '2025 · Present', role: 'Machine Learning Lead', organisation: 'KIIT Nexus', description: 'Leading student ML initiatives, workshops and collaborative technical learning.' },
-  { period: '2026 · Ongoing', role: 'Independent quantitative research', organisation: 'WorldQuant Brain', description: 'Developing and evaluating alpha signals through statistical analysis and backtesting.' },
+const roles = [
+  { index: '01', type: 'Leadership', title: 'Vice President', organisation: 'KRS', detail: 'Supporting the society’s direction, community and collaborative initiatives.' },
+  { index: '02', type: 'Leadership', title: 'Machine Learning Lead', organisation: 'KIIT', detail: 'Leading machine-learning initiatives and technical learning within the student community.' },
+  { index: '03', type: 'Quantitative research', title: 'Research Consultant', organisation: 'WorldQuant', detail: 'Contributing research perspective to quantitative modelling and alpha research.' },
+  { index: '04', type: 'Industry experience', title: 'Machine Learning Engineer', organisation: 'Cyveon Systems', detail: 'Applying machine-learning methods to practical engineering work.' },
+  { index: '05', type: 'Research experience', title: 'Summer Research Intern', organisation: 'Indian Statistical Institute, Kolkata', detail: 'Summer internship experience in a research environment, working with machine-learning concepts.' },
 ];
 
 export default function HomePage() {
@@ -22,75 +17,70 @@ export default function HomePage() {
     <>
       <div id="about"><Hero /></div>
 
-      <section id="experience" className="py-16">
-        <SectionTitle title="Experience" subtitle="Research, quantitative modelling and technical leadership." />
-        <div className="grid gap-4 lg:grid-cols-3">
-          {experience.map((item) => (
-            <article key={item.role} className="rounded-2xl border border-border bg-white p-6 shadow-soft">
-              <p className="font-sans text-[10px] uppercase tracking-[.18em] text-primary">{item.period}</p>
-              <h3 className="mt-4 text-2xl">{item.role}</h3>
-              <p className="mt-2 font-sans text-xs uppercase tracking-wider text-muted">{item.organisation}</p>
-              <p className="mt-4 text-sm leading-7 text-muted">{item.description}</p>
+      <section id="experience" className="py-20">
+        <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <SectionTitle title="Where research meets execution." subtitle="A compact overview of the roles, teams and research environments shaping my work." />
+          <p className="max-w-xs pb-12 font-sans text-[10px] uppercase leading-6 tracking-[.18em] text-muted">Leadership / Research / Engineering</p>
+        </div>
+        <div className="overflow-hidden rounded-[2rem] border border-border bg-[#fbfaf6] shadow-[0_22px_70px_rgba(35,48,37,.07)]">
+          {roles.map((role, index) => (
+            <article key={role.index} className={`group grid gap-4 px-6 py-7 transition-colors duration-300 hover:bg-[#edf0e8] sm:px-9 lg:grid-cols-[72px_1fr_1.1fr] lg:items-center ${index !== roles.length - 1 ? 'border-b border-border' : ''}`}>
+              <span className="font-sans text-xs tracking-[.2em] text-[#9a987f]">{role.index}</span>
+              <div>
+                <p className="font-sans text-[9px] uppercase tracking-[.2em] text-primary">{role.type}</p>
+                <h3 className="mt-2 text-2xl sm:text-[1.7rem]">{role.title}</h3>
+                <p className="mt-1 font-sans text-xs uppercase tracking-[.12em] text-muted">{role.organisation}</p>
+              </div>
+              <p className="max-w-xl text-sm leading-7 text-muted lg:justify-self-end">{role.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
       <section id="achievements" className="py-16">
-        <SectionTitle title="Selected achievements" subtitle="A concise view of milestones and measurable outcomes." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {achievements.map((item) => (
-            <article key={item.label} className="rounded-2xl border border-border bg-[#eeece2] p-6">
-              <p className="font-sans text-[10px] uppercase tracking-[.18em] text-primary">{item.label}</p>
-              <p className="mt-5 text-4xl">{item.value}</p>
-              <p className="mt-2 text-sm text-muted">{item.note}</p>
-            </article>
-          ))}
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#213d30] px-7 py-10 text-[#f5f2e9] shadow-[0_25px_70px_rgba(24,51,38,.16)] sm:px-12 sm:py-14">
+          <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-white/10" />
+          <p className="font-sans text-[10px] uppercase tracking-[.24em] text-[#c9d5c7]">The work, at a glance</p>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div><p className="text-4xl sm:text-5xl">05</p><p className="mt-3 font-sans text-[10px] uppercase tracking-[.16em] text-[#c9d5c7]">Research, industry & leadership roles</p></div>
+            <div><p className="text-4xl sm:text-5xl">02</p><p className="mt-3 font-sans text-[10px] uppercase tracking-[.16em] text-[#c9d5c7]">Leadership positions</p></div>
+            <div><p className="text-4xl sm:text-5xl">01</p><p className="mt-3 font-sans text-[10px] uppercase tracking-[.16em] text-[#c9d5c7]">Research institute experience</p></div>
+            <div><p className="text-4xl sm:text-5xl">01</p><p className="mt-3 font-sans text-[10px] uppercase tracking-[.16em] text-[#c9d5c7]">ML engineering role</p></div>
+          </div>
+          <p className="mt-10 max-w-2xl border-t border-white/15 pt-6 text-sm leading-7 text-[#e2e7dc]">I work across research, quantitative thinking and applied machine learning — bringing a practical engineering mindset to questions that deserve careful investigation.</p>
         </div>
       </section>
 
       <GitHubMetrics />
 
-      <section id="projects" className="py-16">
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionTitle title="Featured projects" subtitle="Four selected repositories. Explore the complete archive for more work." />
-          <a href="/more-projects" className="btn-primary inline-flex shrink-0 items-center gap-2">More projects <ArrowRight size={16}/></a>
+      <section id="projects" className="py-20">
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="mb-3 font-sans text-[10px] uppercase tracking-[.22em] text-primary">Selected work / 01—04</p><SectionTitle title="Ideas, built and tested." subtitle="A hand-picked set of projects from my public GitHub work." /></div>
+          <a href="/more-projects" className="btn-primary mb-12 inline-flex shrink-0 items-center gap-2">Explore all projects <ArrowUpRight size={16}/></a>
         </div>
         <ProjectExplorer featuredOnly />
       </section>
 
-      <section id="leadership" className="py-16">
-        <SectionTitle title="Leadership" subtitle="Building a thoughtful, collaborative machine-learning community." />
-        <div className="grid gap-6 rounded-3xl border border-border bg-white p-7 shadow-soft md:grid-cols-[1fr_auto] md:items-center md:p-10">
-          <div>
-            <p className="font-sans text-[10px] uppercase tracking-[.2em] text-primary">KIIT Nexus Society</p>
-            <h3 className="mt-3 text-3xl">Machine Learning Lead</h3>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Leading AI/ML initiatives, organising technical workshops and supporting peer learning around experimentation, model design and research practices.</p>
-          </div>
-          <div className="border-l border-border pl-6">
-            <p className="text-3xl">15+</p>
-            <p className="mt-1 font-sans text-[10px] uppercase tracking-wider text-muted">Students mentored*</p>
-          </div>
-        </div>
-        <p className="mt-3 text-xs text-muted">*Keep this figure only if it is still accurate and supportable.</p>
-      </section>
-
       <section id="resume" className="py-16">
-        <div className="rounded-3xl border border-border bg-[#e9e9dd] p-8 sm:p-12">
-          <p className="font-sans text-[10px] uppercase tracking-[.2em] text-primary">Curriculum vitae</p>
-          <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div><h2 className="max-w-2xl text-3xl sm:text-4xl">Interested in research, machine learning systems and quantitative modelling.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted">Explore my education, experience, selected work and technical skills.</p></div>
-            <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary inline-flex shrink-0 items-center gap-2"><ArrowRight size={16}/> View resume</a>
+        <div className="relative overflow-hidden rounded-[2rem] border border-border bg-[#e9e8dc] p-8 sm:p-12">
+          <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-[#c6cbb9]" />
+          <p className="font-sans text-[10px] uppercase tracking-[.22em] text-primary">Curriculum vitae</p>
+          <div className="relative mt-5 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div><h2 className="max-w-3xl text-4xl leading-tight sm:text-5xl">A closer look at the work behind the work.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted">Education, experience, research and selected engineering projects — in one place.</p></div>
+            <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary inline-flex shrink-0 items-center gap-2"><FileText size={16}/> View resume <ArrowUpRight size={15}/></a>
           </div>
         </div>
       </section>
 
       <section id="contact" className="py-16">
-        <SectionTitle title="Contact" subtitle="For research conversations, collaborations and opportunities." />
-        <div className="grid gap-4 sm:grid-cols-3">
-          <a href="mailto:dhar.shridipa@gmail.com" className="rounded-2xl border border-border bg-white p-6 hover:border-primary"><Mail size={19}/><p className="mt-4 text-lg">Email</p><p className="mt-1 text-xs text-muted">dhar.shridipa@gmail.com</p></a>
-          <a href="https://github.com/Shridipa" target="_blank" rel="noreferrer" className="rounded-2xl border border-border bg-white p-6 hover:border-primary"><Github size={19}/><p className="mt-4 text-lg">GitHub</p><p className="mt-1 text-xs text-muted">github.com/Shridipa</p></a>
-          <a href="https://www.linkedin.com/in/shridipa-dhar-373b6231b/" target="_blank" rel="noreferrer" className="rounded-2xl border border-border bg-white p-6 hover:border-primary"><Linkedin size={19}/><p className="mt-4 text-lg">LinkedIn</p><p className="mt-1 text-xs text-muted">Connect professionally</p></a>
+        <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <div><p className="mb-3 font-sans text-[10px] uppercase tracking-[.22em] text-primary">Open to thoughtful conversations</p><h2 className="max-w-xl text-5xl leading-[1.04] sm:text-6xl">Let’s build something <span className="italic text-primary">meaningful.</span></h2><p className="mt-5 max-w-lg text-sm leading-7 text-muted">For research collaborations, machine-learning engineering and opportunities at the intersection of AI and applied research.</p></div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <a href="mailto:dhar.shridipa@gmail.com" className="contact-tile"><Mail size={18}/><span>Email</span><ArrowUpRight size={14}/></a>
+            <a href="https://github.com/Shridipa" target="_blank" rel="noreferrer" className="contact-tile"><Github size={18}/><span>GitHub</span><ArrowUpRight size={14}/></a>
+            <a href="https://www.linkedin.com/in/shridipa-dhar-373b6231b/" target="_blank" rel="noreferrer" className="contact-tile"><Linkedin size={18}/><span>LinkedIn</span><ArrowUpRight size={14}/></a>
+          </div>
         </div>
       </section>
       <Footer />

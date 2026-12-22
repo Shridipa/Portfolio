@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
+import { FEATURED_REPOSITORIES } from '@/data/featured-projects';
 
 export const revalidate = 3600;
 
-// GitHub does not expose an owner-controlled "star my own repository" signal.
-// Add the topic "portfolio-featured" to the four repositories to show them on the homepage.
+// Featured projects are selected by repository name in data/featured-projects.ts.
+// This avoids relying on starring one's own repositories or changing GitHub topics.
 export async function GET() {
   const response = await fetch('https://api.github.com/users/Shridipa/repos?type=public&sort=updated&per_page=100', {
     headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
@@ -11,6 +12,7 @@ export async function GET() {
   });
   if (!response.ok) return NextResponse.json({ error: 'GitHub project feed is temporarily unavailable.' }, { status: 502 });
   const repos = await response.json();
+  const featured = new Set(FEATURED_REPOSITORIES.map(name => name.toLowerCase()));
   const projects = repos
     .filter((repo: any) => !repo.fork && !repo.archived)
     .map((repo: any) => ({
@@ -22,7 +24,7 @@ export async function GET() {
       language: repo.language || null,
       topics: repo.topics || [],
       stars: repo.stargazers_count || 0,
-      isFeatured: (repo.topics || []).includes('portfolio-featured'),
+      isFeatured: featured.has(repo.name.toLowerCase()) || featured.has(repo.full_name.toLowerCase()),
       updatedAt: repo.updated_at,
       category: classify(repo),
     }));
