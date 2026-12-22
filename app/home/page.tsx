@@ -1,4 +1,5 @@
 import { Hero } from '@/components/hero';
+import { ChristmasSnow } from '@/components/christmas-snow';
 import { GitHubMetrics } from '@/components/github-metrics';
 import { PortfolioRadar } from '@/components/portfolio-radar';
 import { ProjectExplorer } from '@/components/project-explorer';
@@ -16,6 +17,7 @@ const roles = [
 export default function HomePage() {
   return (
     <>
+      <ChristmasSnow />
       <div id="about"><Hero /></div>
 
       <section id="experience" className="w-full px-6 py-20 sm:px-10 lg:px-[8vw]">
@@ -64,13 +66,17 @@ export default function HomePage() {
         <ProjectExplorer featuredOnly />
       </section>
 
-      <section id="resume" className="w-full px-6 py-12 sm:px-10 lg:px-[8vw]">
-        <div className="relative overflow-hidden border-y border-[#c6cbb9] bg-[#e9e8dc] px-0 py-10 sm:py-14">
+      <section id="resume" className="w-full px-6 py-14 sm:px-10 lg:px-[8vw]">
+        <div className="relative overflow-hidden border-y border-[#c6cbb9] bg-gradient-to-br from-[#e9ece2] via-[#f0eee4] to-[#e5e9df] px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
           <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-[#c6cbb9]" />
-          <p className="font-sans text-[10px] uppercase tracking-[.22em] text-primary">Curriculum vitae</p>
-          <div className="relative mt-5 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div><h2 className="max-w-3xl text-4xl leading-tight sm:text-5xl">A closer look at the work behind the work.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted">Education, experience, research and selected engineering projects — in one place.</p></div>
-            <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary inline-flex shrink-0 items-center gap-2"><FileText size={16}/> View resume <ArrowUpRight size={15}/></a>
+          <div className="pointer-events-none absolute right-12 top-10 text-3xl text-[#8b9a83]/60" aria-hidden="true">❄</div>
+          <div className="relative grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
+            <div className="max-w-3xl">
+              <p className="mb-5 flex items-center gap-3 font-sans text-sm font-semibold uppercase tracking-[.18em] text-primary"><span aria-hidden="true">✧</span> Curriculum vitae</p>
+              <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">A closer look at the work behind the work.</h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">Education, experience, research and selected engineering projects — in one place.</p>
+            </div>
+            <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary inline-flex min-h-14 shrink-0 items-center justify-center gap-3 self-start px-7 text-base md:self-center"><FileText size={18}/> View résumé <ArrowUpRight size={17}/></a>
           </div>
         </div>
       </section>
