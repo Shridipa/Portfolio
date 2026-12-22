@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Github, RefreshCw, Star } from 'lucide-react';
 
-type Project = { id: number; name: string; description: string; url: string; homepage: string | null; language: string | null; topics: string[]; stars: number; isStarredByOwner: boolean; updatedAt: string; category: string };
+type Project = { id: number; name: string; description: string; url: string; homepage: string | null; language: string | null; topics: string[]; stars: number; isFeatured: boolean; updatedAt: string; category: string };
 const categories = ['All', 'Research', 'Machine Learning', 'NLP & Language AI', 'Computer Vision', 'Graph & Representation Learning', 'AI Products & Engineering', 'Other Experiments'];
 
 export function ProjectExplorer({ featuredOnly = false }: { featuredOnly?: boolean }) {
@@ -24,14 +24,14 @@ export function ProjectExplorer({ featuredOnly = false }: { featuredOnly?: boole
     finally { setLoading(false); }
   }
   useEffect(() => { void load(); }, []);
-  const starred = useMemo(() => projects.filter(p => p.isStarredByOwner).slice(0, 4), [projects]);
+  const starred = useMemo(() => projects.filter(p => p.isFeatured).slice(0, 4), [projects]);
   const source = featuredOnly ? starred : projects;
   const visible = useMemo(() => category === 'All' ? source : source.filter(p => p.category === category), [source, category]);
 
   return (
     <div className="space-y-8">
       <div className="flex flex-col gap-4 border-y border-border py-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted">{featuredOnly ? 'Four hand-picked repositories, starred on GitHub' : `${projects.length} public repositories · Synced from GitHub`}</p>
+        <p className="text-sm text-muted">{featuredOnly ? 'Four curated repositories · selected with the portfolio-featured topic' : `${projects.length} public repositories · Synced from GitHub`}</p>
         <button onClick={load} className="inline-flex items-center gap-2 self-start rounded-full border border-border px-4 py-2 font-sans text-xs uppercase tracking-wider text-primary hover:bg-sage">
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh projects
         </button>
@@ -39,7 +39,7 @@ export function ProjectExplorer({ featuredOnly = false }: { featuredOnly?: boole
       {!featuredOnly && <div className="flex flex-wrap gap-2">{categories.map(item => <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-4 py-2 font-sans text-xs transition ${category === item ? 'border-primary bg-primary text-white' : 'border-border bg-white text-muted hover:border-primary hover:text-primary'}`}>{item}</button>)}</div>}
       {error && <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{error}</p>}
       {loading && projects.length === 0 && <p className="py-12 text-center text-muted">Gathering public repositories…</p>}
-      {!loading && !error && visible.length === 0 && <p className="py-12 text-center text-muted">{featuredOnly ? 'Star up to four repositories on GitHub to feature them here.' : 'No repositories in this category yet.'}</p>}
+      {!loading && !error && visible.length === 0 && <p className="py-12 text-center text-muted">{featuredOnly ? 'No featured repositories yet. Add the GitHub topic portfolio-featured to up to four public repositories.' : 'No repositories in this category yet.'}</p>}
       <div className="grid gap-5 md:grid-cols-2">
         {visible.map((project, index) => <article key={project.id} className="group relative flex min-h-[250px] flex-col overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_8px_30px_rgba(45,49,38,.035)] transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_45px_rgba(45,49,38,.09)]" style={{ animationDelay: `${index * 35}ms` }}>
           <div className="mb-5 flex items-start justify-between gap-3"><span className="font-sans text-[10px] uppercase tracking-[.2em] text-primary">{project.category}</span><span className="flex items-center gap-1 font-sans text-xs text-muted"><Star size={13}/>{project.stars}</span></div>
