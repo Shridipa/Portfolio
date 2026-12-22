@@ -88,3 +88,19 @@ main .glass { background:#fbfaf6; }
   .glass { padding:1.35rem; }
   main > section { padding-top:2.25rem !important; padding-bottom:2.25rem !important; }
 }
+
+/* Distinctive editorial portfolio details */
+.hero-name-accent { color:var(--forest); font-style:italic; }
+.portrait-frame { position:relative; aspect-ratio:4/5; overflow:hidden; border:1px solid var(--line); background:var(--sage); padding:10px; box-shadow:16px 18px 0 rgba(41,75,59,.08); }
+.portrait-frame img { display:block; width:100%; height:100%; object-fit:cover; }
+.role-chip { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; background:#f1f2eb; color:var(--forest); padding:.48rem .85rem; font-family:Arial,sans-serif; font-size:10px; letter-spacing:.04em; }
+.social-link { display:inline-flex; width:42px; height:42px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:50%; color:var(--forest); transition:all .25s ease; }
+.social-link:hover { background:var(--forest); color:#fff; transform:translateY(-2px); }
+.project-card { position:relative; display:flex; min-height:340px; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:1.5rem; background:#fbfaf6; padding:1.75rem; box-shadow:0 12px 36px rgba(35,48,37,.045); transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease; }
+.project-card:before { content:""; position:absolute; top:0; left:0; height:3px; width:100%; background:linear-gradient(90deg,var(--forest),#a78b5b,transparent); transform:scaleX(.18); transform-origin:left; transition:transform .35s ease; }
+.project-card:hover { transform:translateY(-6px); border-color:#aebba9; box-shadow:0 24px 55px rgba(35,48,37,.1); }
+.project-card:hover:before { transform:scaleX(1); }
+.contact-tile { display:flex; min-height:100px; flex-direction:column; justify-content:space-between; gap:1rem; border:1px solid var(--line); border-radius:1.2rem; background:#fbfaf6; padding:1.1rem; color:var(--forest); transition:all .25s ease; }
+.contact-tile span { font-family:Arial,sans-serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.contact-tile svg:last-child { align-self:flex-end; }
+.contact-tile:hover { transform:translateY(-4px); background:var(--forest); color:#fff; border-color:var(--forest); }
