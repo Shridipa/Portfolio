@@ -1,5 +1,6 @@
 import { Hero } from '@/components/hero';
 import { GitHubMetrics } from '@/components/github-metrics';
+import { PortfolioRadar } from '@/components/portfolio-radar';
 import { ProjectExplorer } from '@/components/project-explorer';
 import { SectionTitle, Footer } from '@/components/common';
 import { ArrowUpRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
@@ -53,6 +54,7 @@ export default function HomePage() {
       </section>
 
       <GitHubMetrics />
+      <PortfolioRadar />
 
       <section id="projects" className="w-full px-6 py-20 sm:px-10 lg:px-[8vw]">
         <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
