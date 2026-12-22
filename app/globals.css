@@ -76,7 +76,6 @@ header .bg-primary { background:var(--forest) !important; }
 header .text-white { color:#fff !important; }
 header a:hover { color:var(--forest) !important; }
 header .bg-white\/80,header .bg-white\/95 { background:rgba(245,242,233,.94) !important; }
-main .text-white:not(.btn-primary) { color:var(--ink) !important; }
 .btn-primary,.btn-primary * { color:#fff !important; }
 header a.bg-primary,header a.bg-primary *,header button.bg-primary,header button.bg-primary * { color:#fff !important; }
 main .bg-primary,main .bg-primary\/10 { background:var(--forest) !important; }
