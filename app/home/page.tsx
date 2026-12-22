@@ -58,6 +58,23 @@ export default function HomePage() {
       <GitHubMetrics />
       <PortfolioRadar />
 
+      <section id="languages" className="w-full border-y border-[#d8d9ce] bg-[#f3f1e8] px-6 py-12 sm:px-10 lg:px-[8vw]">
+        <div className="mx-auto grid max-w-[1440px] gap-6 md:grid-cols-[minmax(180px,.7fr)_2fr] md:items-center">
+          <div>
+            <p className="font-sans text-xs font-semibold uppercase tracking-[.18em] text-primary">Beyond code</p>
+            <h2 className="mt-2 text-2xl sm:text-3xl">Languages I speak</h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 sm:gap-x-10">
+            {['English', 'Hindi', 'Bengali', 'German', 'French'].map((language, index) => (
+              <span key={language} className="group inline-flex items-center gap-3 text-xl text-[#34382f] transition-colors hover:text-primary sm:text-2xl">
+                <span className="font-sans text-xs tracking-[.12em] text-[#9a987f]">0{index + 1}</span>
+                <span>{language}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="projects" className="w-full px-6 py-20 sm:px-10 lg:px-[8vw]">
         <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="mb-3 font-sans text-[10px] uppercase tracking-[.22em] text-primary">Selected work / 01—04</p><SectionTitle title="Ideas, built and tested." subtitle="A hand-picked set of projects from my public GitHub work." /></div>
