@@ -7,7 +7,6 @@ import { Timeline } from '@/components/timeline';
 import { GitHubMetrics } from '@/components/github-metrics';
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import { ProjectExplorer } from '@/components/project-explorer';
-import { UpdatesInbox } from '@/components/updates-inbox';
 
 const researchTimeline = [
   {
@@ -229,7 +228,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <ProjectExplorer />
+        <ProjectExplorer featuredOnly />
 
       </section>
 
@@ -249,8 +248,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      <section className="py-12"><UpdatesInbox /></section>
 
       <section id="leadership" className="py-20">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
