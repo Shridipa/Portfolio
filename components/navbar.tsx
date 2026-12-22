@@ -5,7 +5,7 @@ import { FileText, Menu, X } from 'lucide-react';
 
 const navLinks: { href: string; label: string }[] = [
   { href: '#about', label: 'About' },
-  { href: '#research', label: 'Research' },
+  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#achievements', label: 'Achievements' },
   { href: '#leadership', label: 'Leadership' },
