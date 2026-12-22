@@ -3,39 +3,53 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
 
+function BotanicalBranch({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 260 390" fill="none" className={className}>
+      <path d="M28 366C78 286 114 208 139 24" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round"/>
+      <path d="M73 291C27 277 10 245 18 207C55 211 81 237 73 291Z" stroke="currentColor" strokeWidth="1.1"/>
+      <path d="M91 248C139 233 159 199 151 161C114 168 89 201 91 248Z" stroke="currentColor" strokeWidth="1.1"/>
+      <path d="M111 177C70 161 56 130 70 97C103 110 120 141 111 177Z" stroke="currentColor" strokeWidth="1.1"/>
+      <path d="M127 111C164 94 174 64 157 34C129 48 116 77 127 111Z" stroke="currentColor" strokeWidth="1.1"/>
+      <path d="M71 290L34 221M92 247L139 176M111 176L81 116M127 110L155 49" stroke="currentColor" strokeWidth=".8" opacity=".7"/>
+    </svg>
+  );
+}
+
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden rounded-[2rem] border border-border bg-[#fbfaf6] px-6 pb-10 pt-10 shadow-[0_24px_80px_rgba(35,48,37,.07)] sm:px-10 sm:pt-14 lg:px-14 lg:pb-14">
-      <div className="pointer-events-none absolute -right-28 -top-36 h-[34rem] w-[34rem] rounded-full border border-[#d9dfd3]" />
-      <div className="pointer-events-none absolute -right-8 -top-16 h-[24rem] w-[24rem] rounded-full border border-[#e5e4d8]" />
-      <div className="relative grid items-center gap-12 lg:grid-cols-[1.2fr_.8fr]">
-        <div className="space-y-8">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
-            <p className="mb-6 flex items-center gap-3 font-sans text-[10px] uppercase tracking-[.24em] text-primary"><span className="h-px w-10 bg-primary"/> AI Research / Machine Learning / Systems</p>
-            <h1 className="max-w-4xl text-6xl leading-[.94] sm:text-7xl lg:text-[6.5rem]">Shridipa<br/><span className="hero-name-accent">Dhar.</span></h1>
-            <p className="mt-8 max-w-2xl text-xl leading-9 text-muted sm:text-2xl">Research-minded engineer. Curious about intelligent systems. Focused on turning rigorous ideas into useful technology.</p>
+    <section id="home" className="hero-canvas relative isolate flex min-h-[calc(100svh-5rem)] w-full items-center overflow-hidden px-6 py-14 sm:px-10 lg:px-[8vw]">
+      <div className="hero-grain pointer-events-none absolute inset-0"/>
+      <div className="pointer-events-none absolute -right-12 top-0 h-full w-[55%] bg-[radial-gradient(ellipse_at_65%_48%,rgba(211,222,207,.7),rgba(245,242,233,0)_67%)]"/>
+      <BotanicalBranch className="leaf-line pointer-events-none absolute right-[3%] top-[7%] hidden h-[70%] w-auto lg:block"/>
+      <BotanicalBranch className="leaf-line pointer-events-none absolute -bottom-24 left-[43%] h-56 w-auto rotate-[-30deg] opacity-40 sm:left-[48%]"/>
+      <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-8 lg:grid-cols-[1.12fr_.88fr] lg:gap-0">
+        <div className="relative z-10 space-y-8 lg:py-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
+            <p className="mb-7 flex items-center gap-3 font-sans text-[10px] uppercase tracking-[.27em] text-primary"><span className="h-px w-12 bg-primary"/> Research · Machine Learning · Systems</p>
+            <h1 className="max-w-4xl text-[4.5rem] leading-[.86] sm:text-[6.5rem] lg:text-[8.4rem]">Shridipa<br/><span className="hero-name-accent">Dhar.</span></h1>
+            <p className="mt-9 max-w-2xl text-xl leading-9 text-muted sm:text-[1.55rem] sm:leading-[1.65]">I build intelligent systems with a researcher’s curiosity and an engineer’s instinct for turning ideas into working technology.</p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .12 }}>
-            <p className="font-sans text-[10px] uppercase tracking-[.2em] text-primary">Across my work</p>
-            <div className="mt-3 flex max-w-2xl flex-wrap gap-2"><span className="role-chip">Research</span><span className="role-chip">Machine Learning Engineering</span><span className="role-chip">Quantitative Research</span><span className="role-chip">Technical Leadership</span></div>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .12 }}>
+            <p className="font-sans text-[9px] uppercase tracking-[.22em] text-primary">Currently across</p>
+            <div className="mt-3 flex max-w-2xl flex-wrap gap-x-5 gap-y-2 font-sans text-[11px] tracking-wide text-muted"><span>Vice President · KRS</span><span>ML Lead · KIIT</span><span>Research Consultant · WorldQuant</span></div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .2 }} className="flex flex-wrap items-center gap-3">
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .2 }} className="flex flex-wrap items-center gap-3 pt-2">
             <a href="#experience" className="btn-primary">Explore my work <ArrowDown size={15}/></a>
             <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-secondary"><Download size={15}/> Résumé</a>
             <a href="https://github.com/Shridipa" target="_blank" rel="noreferrer" aria-label="GitHub" className="social-link"><Github size={17}/></a>
             <a href="https://www.linkedin.com/in/shridipa-dhar-373b6231b/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="social-link"><Linkedin size={17}/></a>
           </motion.div>
-          <div className="border-t border-border pt-6 font-sans text-[10px] uppercase tracking-[.15em] text-muted">KIIT University · Computer Science & Engineering (AI & ML)</div>
+          <div className="flex items-center gap-3 pt-5 font-sans text-[9px] uppercase tracking-[.16em] text-muted"><span className="h-px w-8 bg-[#a78b5b]"/> KIIT University · Computer Science & Engineering (AI & ML)</div>
         </div>
-
-        <motion.div initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .12 }} className="relative mx-auto w-full max-w-[390px] lg:mr-2">
-          <div className="absolute -right-4 -top-4 z-10 bg-[#213d30] px-4 py-3 text-[#f5f2e9] shadow-xl"><p className="font-sans text-[9px] uppercase tracking-[.2em]">Research · Build · Lead</p></div>
-          <div className="portrait-frame">
-            <img src="/profile-photo.png" alt="Portrait of Shridipa Dhar" className="h-full w-full object-cover object-center" width="900" height="1100" fetchPriority="high"/>
-          </div>
-          <div className="mt-4 flex items-center justify-between font-sans text-[9px] uppercase tracking-[.2em] text-muted"><span>AI Research Engineer</span><span>Portfolio / 2026</span></div>
+        <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .85, delay: .1 }} className="relative mx-auto flex h-[390px] w-full max-w-[540px] items-end justify-center sm:h-[540px] lg:h-[min(76vh,780px)] lg:max-w-none">
+          <div className="portrait-halo absolute bottom-[5%] left-1/2 h-[76%] w-[82%] -translate-x-1/2 rounded-t-[48%]"/>
+          <div className="portrait-caption absolute bottom-[8%] left-0 z-20 hidden sm:block"><span>01 / 05</span><span>Research · Build · Lead</span></div>
+          <img src="/profile-photo.png" alt="Portrait of Shridipa Dhar" className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_22px_24px_rgba(36,40,32,.10)]" width="900" height="900" fetchPriority="high"/>
+          <div className="absolute bottom-[13%] right-[2%] z-20 hidden rotate-90 font-sans text-[9px] uppercase tracking-[.28em] text-primary sm:block">AI Research Engineer</div>
         </motion.div>
       </div>
+      <div className="absolute bottom-5 right-7 hidden font-sans text-[9px] uppercase tracking-[.2em] text-muted lg:block">Scroll to explore ↓</div>
     </section>
   );
 }
