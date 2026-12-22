@@ -24,7 +24,7 @@ export function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'border-b border-border bg-[#f5f2e9]/95 shadow-soft backdrop-blur-xl' : 'bg-[#f5f2e9]/85 backdrop-blur-md'}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full items-center justify-between gap-4 px-6 py-3 sm:px-10 lg:px-[5vw]">
         <a href="#home" className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary bg-primary text-xs font-semibold tracking-wide text-white">SD</div>
           <div className="hidden flex-col leading-tight sm:flex"><span className="text-sm font-semibold text-text">Shridipa Dhar</span><span className="font-sans text-[9px] uppercase tracking-[.16em] text-muted">AI Research Engineer</span></div>
