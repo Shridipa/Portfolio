@@ -19,6 +19,7 @@ function BotanicalBranch({ className = '' }: { className?: string }) {
 export function Hero() {
   return (
     <section id="home" className="hero-canvas relative isolate flex min-h-[calc(100svh-5rem)] w-full items-center overflow-hidden px-6 py-14 sm:px-10 lg:px-[8vw]">
+      <svg aria-hidden="true" className="absolute h-0 w-0"><filter id="portrait-background-tone" colorInterpolationFilters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.6 -.6 1.2 0 0" result="blueMaskSource"/><feComponentTransfer in="blueMaskSource" result="blueMask"><feFuncA type="linear" slope="12" intercept="-1.6"/></feComponentTransfer><feFlood floodColor="#e8ece2" result="sage"/><feComposite in="sage" in2="blueMask" operator="in" result="recolored"/><feComposite in="SourceGraphic" in2="blueMask" operator="out" result="subject"/><feMerge><feMergeNode in="recolored"/><feMergeNode in="subject"/></feMerge></filter></svg>
       <div className="hero-grain pointer-events-none absolute inset-0"/>
       <div className="pointer-events-none absolute -right-12 top-0 h-full w-[55%] bg-[radial-gradient(ellipse_at_65%_48%,rgba(211,222,207,.7),rgba(245,242,233,0)_67%)]"/>
       <BotanicalBranch className="leaf-line pointer-events-none absolute right-[3%] top-[7%] hidden h-[70%] w-auto lg:block"/>
@@ -45,8 +46,8 @@ export function Hero() {
         <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .85, delay: .1 }} className="relative mx-auto flex w-full max-w-[420px] items-center justify-center py-8 lg:py-0">
           <div className="portrait-halo absolute left-1/2 top-1/2 aspect-square w-[min(82vw,386px)] -translate-x-1/2 -translate-y-1/2 rounded-full"/>
           <div className="absolute left-1/2 top-1/2 aspect-square w-[min(88vw,414px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#a78b5b]/45"/>
-          <div className="relative z-10 aspect-square w-[min(76vw,350px)] overflow-hidden rounded-full border-[7px] border-[#f5f2e9] shadow-[0_20px_55px_rgba(36,40,32,.16)] ring-1 ring-[#a78b5b]/45 sm:w-[350px]">
-            <img src="/profile-photo.webp" alt="Portrait of Shridipa Dhar" className="h-full w-full rounded-full object-cover object-center" width="400" height="400" fetchPriority="high"/>
+          <div className="relative z-10 aspect-square w-[min(76vw,350px)] overflow-hidden rounded-full border-[7px] border-[#f5f2e9] bg-[#e8ece2] shadow-[0_20px_55px_rgba(36,40,32,.16)] ring-1 ring-[#a78b5b]/45 sm:w-[350px]">
+            <img src="/profile-photo.webp" alt="Portrait of Shridipa Dhar" className="h-full w-full rounded-full object-cover object-center" style={{ filter: 'url(#portrait-background-tone)' }} width="400" height="400" fetchPriority="high"/>
           </div>
           <div className="absolute bottom-5 right-2 z-20 hidden rotate-90 font-sans text-[9px] uppercase tracking-[.28em] text-primary sm:block">AI Research Engineer</div>
         </motion.div>
