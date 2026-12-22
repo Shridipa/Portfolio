@@ -6,6 +6,8 @@ import { SectionTitle, Footer } from '@/components/common';
 import { Timeline } from '@/components/timeline';
 import { GitHubMetrics } from '@/components/github-metrics';
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ProjectExplorer } from '@/components/project-explorer';
+import { UpdatesInbox } from '@/components/updates-inbox';
 
 const researchTimeline = [
   {
@@ -227,64 +229,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <ProjectCard
-            index={0}
-            title="Research Mind"
-            description="LLM-Powered Research Copilot for Literature Review and Evidence-Grounded QA"
-            tags={['RAG', 'FAISS', 'BM25', 'Semantic Retrieval', 'LLM Systems']}
-            image="🧠"
-            metrics={[
-              'Research Areas: NLP, LLM Systems, Retrieval-Augmented Generation',
-              'Problem: Accelerate literature review and enable multi-document reasoning',
-              'Methodology: Hybrid retrieval (BM25 + semantic), embedding-based search, LLM-grounded QA',
-              'Tech: FastAPI, React, FAISS, HuggingFace, LangChain',
-              'Results: Evidence-grounded QA, multi-paper comparison, semantic retrieval validation',
-              'Future: Multi-agent orchestration, hallucination evaluation, citation tracking'
-            ]}
-            github="https://github.com/Shridipa"
-            demo="/case-studies/research-mind"
-            href="/case-studies/research-mind"
-          />
+        <ProjectExplorer />
 
-          <ProjectCard
-            index={1}
-            title="Medic AI"
-            description="Multimodal Medical Intelligence System with Explainable Diagnosis"
-            tags={['Computer Vision', 'NLP', 'Explainable AI', 'Multimodal Fusion']}
-            image="🏥"
-            metrics={[
-              'Research Areas: Medical AI, Multimodal Learning, Explainable AI',
-              'Problem: Integrate image and text for trustworthy medical reasoning',
-              'Methodology: Vision encoder + text encoder, cross-modal fusion, confidence scoring',
-              'Tech: PyTorch, CNNs, Transformers, FastAPI, SHAP interpretability',
-              'Results: Multimodal symptom analysis, explainable predictions, confidence metrics',
-              'Future: Clinical validation, uncertainty quantification, multi-modality expansion'
-            ]}
-            github="https://github.com/Shridipa"
-            demo="/case-studies/medic-ai"
-            href="/case-studies/medic-ai"
-          />
-
-          <ProjectCard
-            index={2}
-            title="Elo Learn"
-            description="AI-Powered Adaptive Learning Platform with Knowledge Tracing"
-            tags={['Knowledge Tracing', 'Recommendation Systems', 'Educational AI', 'RL']}
-            image="🎓"
-            metrics={[
-              'Research Areas: Educational AI, Knowledge Tracing, Recommendation Systems',
-              'Problem: Personalize learning at scale with adaptive difficulty and pacing',
-              'Methodology: Bayesian knowledge tracing, spaced repetition, reinforcement learning for sequencing',
-              'Tech: FastAPI, Streamlit, PyTorch, PostgreSQL, knowledge graph models',
-              'Results: Adaptive learning paths, personalized recommendations, engagement metrics',
-              'Future: Transfer learning across domains, temporal modeling, peer learning networks'
-            ]}
-            github="https://github.com/Shridipa"
-            demo="/case-studies/elo-learn"
-            href="/case-studies/elo-learn"
-          />
-        </div>
       </section>
 
       <section id="skills" className="py-20">
@@ -303,6 +249,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className="py-12"><UpdatesInbox /></section>
 
       <section id="leadership" className="py-20">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
