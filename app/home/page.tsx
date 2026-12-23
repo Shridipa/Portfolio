@@ -1,5 +1,7 @@
 import { Hero } from '@/components/hero';
+import { ChristmasSnow } from '@/components/christmas-snow';
 import { GitHubMetrics } from '@/components/github-metrics';
+import { PortfolioRadar } from '@/components/portfolio-radar';
 import { ProjectExplorer } from '@/components/project-explorer';
 import { SectionTitle, Footer } from '@/components/common';
 import { ArrowUpRight, Github, Linkedin, Mail, FileText } from 'lucide-react';
@@ -15,9 +17,10 @@ const roles = [
 export default function HomePage() {
   return (
     <>
+      <ChristmasSnow />
       <div id="about"><Hero /></div>
 
-      <section id="experience" className="py-20">
+      <section id="experience" className="w-full px-6 py-20 sm:px-10 lg:px-[8vw]">
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <SectionTitle title="Where research meets execution." subtitle="A compact overview of the roles, teams and research environments shaping my work." />
           <p className="max-w-xs pb-12 font-sans text-[10px] uppercase leading-6 tracking-[.18em] text-muted">Leadership / Research / Engineering</p>
@@ -37,8 +40,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="achievements" className="py-16">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#213d30] px-7 py-10 text-[#f5f2e9] shadow-[0_25px_70px_rgba(24,51,38,.16)] sm:px-12 sm:py-14">
+      <section id="achievements" className="w-full py-0">
+        <div className="relative w-full overflow-hidden bg-[#213d30] px-6 py-14 text-[#f5f2e9] sm:px-10 sm:py-16 lg:px-[8vw]">
           <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-white/10" />
           <p className="font-sans text-[10px] uppercase tracking-[.24em] text-[#c9d5c7]">The work, at a glance</p>
@@ -53,8 +56,26 @@ export default function HomePage() {
       </section>
 
       <GitHubMetrics />
+      <PortfolioRadar />
 
-      <section id="projects" className="py-20">
+      <section id="languages" className="w-full border-y border-[#d8d9ce] bg-[#f3f1e8] px-6 py-12 sm:px-10 lg:px-[8vw]">
+        <div className="mx-auto grid max-w-[1440px] gap-6 md:grid-cols-[minmax(180px,.7fr)_2fr] md:items-center">
+          <div>
+            <p className="font-sans text-xs font-semibold uppercase tracking-[.18em] text-primary">Beyond code</p>
+            <h2 className="mt-2 text-2xl sm:text-3xl">Languages I speak</h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 sm:gap-x-10">
+            {['English', 'Hindi', 'Bengali', 'German', 'French'].map((language, index) => (
+              <span key={language} className="group inline-flex items-center gap-3 text-xl text-[#34382f] transition-colors hover:text-primary sm:text-2xl">
+                <span className="font-sans text-xs tracking-[.12em] text-[#9a987f]">0{index + 1}</span>
+                <span>{language}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="w-full px-6 py-20 sm:px-10 lg:px-[8vw]">
         <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="mb-3 font-sans text-[10px] uppercase tracking-[.22em] text-primary">Selected work / 01—04</p><SectionTitle title="Ideas, built and tested." subtitle="A hand-picked set of projects from my public GitHub work." /></div>
           <a href="/more-projects" className="btn-primary mb-12 inline-flex shrink-0 items-center gap-2">Explore all projects <ArrowUpRight size={16}/></a>
@@ -62,18 +83,22 @@ export default function HomePage() {
         <ProjectExplorer featuredOnly />
       </section>
 
-      <section id="resume" className="py-16">
-        <div className="relative overflow-hidden rounded-[2rem] border border-border bg-[#e9e8dc] p-8 sm:p-12">
+      <section id="resume" className="w-full px-6 py-14 sm:px-10 lg:px-[8vw]">
+        <div className="relative overflow-hidden border-y border-[#c6cbb9] bg-gradient-to-br from-[#e9ece2] via-[#f0eee4] to-[#e5e9df] px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
           <div className="pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full border border-[#c6cbb9]" />
-          <p className="font-sans text-[10px] uppercase tracking-[.22em] text-primary">Curriculum vitae</p>
-          <div className="relative mt-5 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div><h2 className="max-w-3xl text-4xl leading-tight sm:text-5xl">A closer look at the work behind the work.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted">Education, experience, research and selected engineering projects — in one place.</p></div>
-            <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary inline-flex shrink-0 items-center gap-2"><FileText size={16}/> View resume <ArrowUpRight size={15}/></a>
+          <div className="pointer-events-none absolute right-12 top-10 text-3xl text-[#8b9a83]/60" aria-hidden="true">❄</div>
+          <div className="relative grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
+            <div className="max-w-3xl">
+              <p className="mb-5 flex items-center gap-3 font-sans text-sm font-semibold uppercase tracking-[.18em] text-primary"><span aria-hidden="true">✧</span> Curriculum vitae</p>
+              <h2 className="text-4xl leading-[1.12] sm:text-5xl lg:text-6xl">A closer look at the work behind the work.</h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">Education, experience, research and selected engineering projects — in one place.</p>
+            </div>
+            <a href="/Shridipa_Dhar_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary inline-flex min-h-14 shrink-0 items-center justify-center gap-3 self-start px-7 text-base md:self-center"><FileText size={18}/> View résumé <ArrowUpRight size={17}/></a>
           </div>
         </div>
       </section>
 
-      <section id="contact" className="py-16">
+      <section id="contact" className="w-full px-6 py-20 sm:px-10 lg:px-[8vw]">
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div><p className="mb-3 font-sans text-[10px] uppercase tracking-[.22em] text-primary">Open to thoughtful conversations</p><h2 className="max-w-xl text-5xl leading-[1.04] sm:text-6xl">Let’s build something <span className="italic text-primary">meaningful.</span></h2><p className="mt-5 max-w-lg text-sm leading-7 text-muted">For research collaborations, machine-learning engineering and opportunities at the intersection of AI and applied research.</p></div>
           <div className="grid gap-3 sm:grid-cols-3">

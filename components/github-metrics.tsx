@@ -1,71 +1,38 @@
-import { GlassCard } from './common';
 import { SectionTitle } from './common';
-import { Github } from 'lucide-react';
+import { Github, ArrowUpRight } from 'lucide-react';
 
 async function fetchGitHubData() {
-  const userResponse = await fetch('https://api.github.com/users/Shridipa', {
-    next: { revalidate: 3600 }
-  });
-
-  const reposResponse = await fetch('https://api.github.com/users/Shridipa/repos?per_page=100', {
-    next: { revalidate: 3600 }
-  });
-
-  if (!userResponse.ok || !reposResponse.ok) {
-    return null;
-  }
-
+  const [userResponse, reposResponse] = await Promise.all([
+    fetch('https://api.github.com/users/Shridipa', { next: { revalidate: 3600 } }),
+    fetch('https://api.github.com/users/Shridipa/repos?per_page=100', { next: { revalidate: 3600 } })
+  ]);
+  if (!userResponse.ok || !reposResponse.ok) return null;
   const user = await userResponse.json();
   const repos = await reposResponse.json();
   const totalStars = repos.reduce((sum: number, repo: any) => sum + (repo.stargazers_count ?? 0), 0);
   const languages = Array.from(new Set(repos.map((repo: any) => repo.language).filter(Boolean))).slice(0, 5);
-
-  return {
-    followers: user.followers,
-    publicRepos: user.public_repos,
-    totalStars,
-    languages
-  };
+  return { followers: user.followers, publicRepos: user.public_repos, totalStars, languages };
 }
 
 export async function GitHubMetrics() {
   const data = await fetchGitHubData();
-
-  if (!data) {
-    return null;
-  }
-
+  if (!data) return null;
+  const stats = [
+    { label: 'Public repositories', value: data.publicRepos },
+    { label: 'GitHub stars', value: data.totalStars },
+    { label: 'Followers', value: data.followers },
+    { label: 'Languages', value: data.languages.join(' · ') || 'Python' }
+  ];
   return (
-    <section id="github" className="py-20">
-      <SectionTitle title="GitHub Metrics" subtitle="Research repositories, language stack, and public contribution signal." />
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <GlassCard className="border-border bg-white p-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">Repositories</p>
-          <p className="mt-4 text-3xl font-semibold text-text">{data.publicRepos}</p>
-        </GlassCard>
-        <GlassCard className="border-border bg-white p-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">Stars</p>
-          <p className="mt-4 text-3xl font-semibold text-text">{data.totalStars}</p>
-        </GlassCard>
-        <GlassCard className="border-border bg-white p-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">Followers</p>
-          <p className="mt-4 text-3xl font-semibold text-text">{data.followers}</p>
-        </GlassCard>
-        <GlassCard className="border-border bg-white p-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">Languages</p>
-          <p className="mt-4 text-base font-semibold text-text leading-6">{data.languages.join(' • ') || 'Python'}</p>
-        </GlassCard>
-      </div>
-      <div className="mt-6">
-        <a
-          href="https://github.com/Shridipa"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-3 text-sm font-medium text-text transition-colors duration-200 hover:bg-hover"
-        >
-          <Github size={16} />
-          Explore Research Repositories
-        </a>
+    <section id="github" className="github-band w-full px-6 py-16 sm:px-10 lg:px-[8vw]">
+      <div className="mx-auto max-w-[1600px]">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <SectionTitle title="An open body of work." subtitle="A live view of the public repositories and tools behind the experiments."/>
+          <a href="https://github.com/Shridipa" target="_blank" rel="noreferrer" className="mb-12 inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-[.17em] text-primary hover:underline"><Github size={15}/> Explore GitHub <ArrowUpRight size={14}/></a>
+        </div>
+        <div className="grid grid-cols-2 gap-y-9 border-y border-[#c7cbbb] py-8 md:grid-cols-4">
+          {stats.map((stat,index)=><div key={stat.label} className={`px-4 sm:px-7 ${index%2===1?'md:border-l':''} ${index>1?'md:border-l':''}`}><p className="font-sans text-[9px] uppercase tracking-[.18em] text-muted">{stat.label}</p><p className="mt-3 break-words text-3xl text-text sm:text-4xl">{stat.value}</p></div>)}
+        </div>
       </div>
     </section>
   );

@@ -6,21 +6,13 @@ import { Navbar } from '../components/navbar';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Shridipa Dhar — AI and ML researcher',
-  description: 'Portfolio for Shridipa Dhar, AI and ML researcher with research internship experience at ISI.',
-  keywords: [
-    'AI researcher',
-    'ML researcher',
-    'Research Intern',
-    'AI Portfolio',
-    'NLP',
-    'Reinforcement Learning',
-    'Knowledge Tracing'
-  ],
-  metadataBase: new URL('https://shridipad.com'),
+  title: 'Shridipa Dhar — AI Research & Machine Learning',
+  description: 'Shridipa Dhar — machine learning engineer, research consultant and student leader working across research, quantitative modelling and applied AI.',
+  keywords: ['AI Research Engineer','Machine Learning Engineer','WorldQuant','Cyveon Systems','Indian Statistical Institute','KIIT'],
+  metadataBase: new URL('https://portfolio-shridipas-projects.vercel.app'),
   openGraph: {
-    title: 'Shridipa Dhar — AI and ML researcher',
-    description: 'AI and ML researcher portfolio highlighting research experience and projects.',
+    title: 'Shridipa Dhar — AI Research & Machine Learning',
+    description: 'Research, machine learning engineering, quantitative thinking and technical leadership.',
     type: 'website'
   }
 };
@@ -29,12 +21,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} bg-background text-text antialiased`}>
-        <div className="min-h-screen px-4 py-4 sm:px-6 lg:px-8">
-          <Navbar />
-          <main className="mx-auto w-full max-w-7xl flex flex-col gap-16 pb-16 pt-28">
-            {children}
-          </main>
-        </div>
+        <Navbar />
+        <main className="w-full flex flex-col pb-0 pt-20">
+          {children}
+        </main>
       </body>
     </html>
   );
